@@ -1,0 +1,13 @@
+# ---- Training / MLflow container (Bonus) ----
+# Builds an image that generates data, trains the model, and logs the run to MLflow.
+# The resulting mlruns/ and models/ can be mounted out to the host.
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ ./src/
+
+CMD ["sh", "-c", "python src/generate_data.py && python src/train.py"]
